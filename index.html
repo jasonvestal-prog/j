@@ -8,109 +8,32 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a1628; color: #e0eaff; height: 100vh; display: flex; flex-direction: column; }
-
-    #header {
-      background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #0d2137 100%);
-      border-bottom: 2px solid #2a6496;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 2px 12px rgba(0,180,255,0.15);
-    }
+    #header { background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #0d2137 100%); border-bottom: 2px solid #2a6496; padding: 10px 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 12px rgba(0,180,255,0.15); }
     #header h1 { font-size: 1.4rem; color: #7dd3fc; letter-spacing: 1px; }
     #header .subtitle { font-size: 0.8rem; color: #94a3b8; }
     .fish-icon-header { font-size: 2rem; }
-
-    #legend {
-      background: #0d1f35;
-      border-bottom: 1px solid #1e3a5c;
-      padding: 8px 20px;
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-    .legend-dot {
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.3);
-    }
-
+    #legend { background: #0d1f35; border-bottom: 1px solid #1e3a5c; padding: 8px 20px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #cbd5e1; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); }
     #map { flex: 1; }
-
-    .leaflet-popup-content-wrapper {
-      background: #0d2137;
-      border: 1px solid #2a6496;
-      color: #e0eaff;
-      border-radius: 10px;
-      box-shadow: 0 4px 20px rgba(0,150,255,0.3);
-    }
+    .leaflet-popup-content-wrapper { background: #0d2137; border: 1px solid #2a6496; color: #e0eaff; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,150,255,0.3); }
     .leaflet-popup-tip { background: #0d2137; }
     .leaflet-popup-content { margin: 12px 16px; }
-
-    .popup-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #7dd3fc;
-      margin-bottom: 6px;
-      border-bottom: 1px solid #2a6496;
-      padding-bottom: 4px;
-    }
-    .popup-type {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
+    .popup-title { font-size: 1rem; font-weight: bold; color: #7dd3fc; margin-bottom: 6px; border-bottom: 1px solid #2a6496; padding-bottom: 4px; }
+    .popup-type { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
     .popup-desc { font-size: 0.82rem; color: #94a3b8; line-height: 1.5; }
     .popup-fish { font-size: 0.82rem; color: #4ade80; margin-top: 6px; }
+    .popup-bait { font-size: 0.82rem; color: #fb923c; margin-top: 4px; }
     .popup-tip { font-size: 0.78rem; color: #fbbf24; margin-top: 4px; }
-
-    #info-panel {
-      position: absolute;
-      bottom: 30px;
-      right: 10px;
-      z-index: 1000;
-      background: rgba(13,33,55,0.92);
-      border: 1px solid #2a6496;
-      border-radius: 10px;
-      padding: 12px 16px;
-      max-width: 240px;
-      font-size: 0.78rem;
-      color: #94a3b8;
-      backdrop-filter: blur(4px);
-    }
+    #info-panel { position: absolute; bottom: 30px; right: 10px; z-index: 1000; background: rgba(13,33,55,0.92); border: 1px solid #2a6496; border-radius: 10px; padding: 12px 16px; max-width: 240px; font-size: 0.78rem; color: #94a3b8; backdrop-filter: blur(4px); }
     #info-panel strong { color: #7dd3fc; display: block; margin-bottom: 4px; }
-
-    .layer-control-custom {
-      position: absolute;
-      top: 80px;
-      right: 10px;
-      z-index: 1000;
-      background: rgba(13,33,55,0.95);
-      border: 1px solid #2a6496;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      backdrop-filter: blur(4px);
-    }
+    .layer-control-custom { position: absolute; top: 80px; right: 10px; z-index: 1000; background: rgba(13,33,55,0.95); border: 1px solid #2a6496; border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; color: #cbd5e1; backdrop-filter: blur(4px); }
     .layer-control-custom h3 { color: #7dd3fc; font-size: 0.85rem; margin-bottom: 8px; }
     .layer-toggle { display: flex; align-items: center; gap: 8px; margin: 4px 0; cursor: pointer; }
     .layer-toggle input { cursor: pointer; }
   </style>
 </head>
 <body>
-
 <div id="header">
   <span class="fish-icon-header">🎣</span>
   <div>
@@ -118,7 +41,6 @@
     <div class="subtitle">Mobile Bay Causeway · Gulf Coast · Water Launch Points · Fishing Hotspots</div>
   </div>
 </div>
-
 <div id="legend">
   <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Fishing Hotspot</div>
   <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Kayak / Jet Ski Launch</div>
@@ -126,9 +48,7 @@
   <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Pier / Structure</div>
   <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div> Boat Ramp (Water Access)</div>
 </div>
-
 <div id="map"></div>
-
 <div class="layer-control-custom" id="layerControl">
   <h3>🗂 Layers</h3>
   <label class="layer-toggle"><input type="checkbox" id="tog-fishing" checked> 🔴 Fishing Hotspots</label>
@@ -137,7 +57,6 @@
   <label class="layer-toggle"><input type="checkbox" id="tog-pier" checked> 🟡 Piers & Structures</label>
   <label class="layer-toggle"><input type="checkbox" id="tog-ramp" checked> 🟣 Boat Ramps</label>
 </div>
-
 <div id="info-panel">
   <strong>💡 Pro Tips</strong>
   Best tides: incoming tide 2 hrs before high<br>
@@ -148,76 +67,66 @@
   Check weather before heading out.<br>
   File a float plan. Wear your PFD.
 </div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('map', { center: [30.628, -87.960], zoom: 11 });
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxZoom: 19 }).addTo(map);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, opacity: 0.35 }).addTo(map);
-
-function makeIcon(color, emoji, size=36) {
-  return L.divIcon({ className: '', html: `<div style="background:${color};width:${size}px;height:${size}px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid rgba(255,255,255,0.6);box-shadow:0 2px 8px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);font-size:${size*0.45}px;line-height:1">${emoji}</span></div>`, iconSize:[size,size], iconAnchor:[size/2,size], popupAnchor:[0,-size] });
-}
-const icons = { fishing:makeIcon('#ef4444','🐟'), launch:makeIcon('#3b82f6','🚣'), anchor:makeIcon('#22c55e','⚓'), pier:makeIcon('#f59e0b','🪝'), ramp:makeIcon('#a855f7','🛶') };
-const layers = { fishing:L.layerGroup().addTo(map), launch:L.layerGroup().addTo(map), anchor:L.layerGroup().addTo(map), pier:L.layerGroup().addTo(map), ramp:L.layerGroup().addTo(map) };
-const typeColors = { fishing:'#ef4444', launch:'#3b82f6', anchor:'#22c55e', pier:'#f59e0b', ramp:'#a855f7' };
-const typeLabels = { fishing:'Fishing Hotspot', launch:'Kayak / Jet Ski Launch', anchor:'Water Parking / Anchor Spot', pier:'Pier / Structure', ramp:'Boat Ramp (Water Access)' };
-
-const spots = [
-  { type:'pier', lat:30.6741, lng:-88.0623, name:'West Causeway Seawall (Mobile Side)', desc:'Long concrete seawall running parallel to US-98. Wade or anchor just off the wall in 4-8 ft.', fish:'Speckled trout, redfish, ladyfish, bluefish', tip:'Fish the pilings at the bridge base — sheepshead stack up here.' },
-  { type:'fishing', lat:30.6735, lng:-88.0300, name:'Mid-Bay Causeway Flat', desc:'Broad shallow flat (2-5 ft) on the south side of the causeway mid-span. Outstanding grass flat fishing from a kayak.', fish:'Speckled trout, flounder, redfish', tip:'Drift from east to west on an outgoing tide with a popping cork.' },
-  { type:'pier', lat:30.6728, lng:-88.0050, name:'Twin Bridge Pilings — East Span', desc:'Old causeway bridge pilings still standing in 6-10 ft. Current rips through here — prime structure.', fish:'Sheepshead, flounder, snapper, redfish', tip:'Drop a fiddler crab or live shrimp tight to the pilings.' },
-  { type:'anchor', lat:30.6720, lng:-88.0180, name:'Causeway Mid-Span Anchor Zone', desc:'Drop anchor here in 5-8 ft on the north side. Protected from south wind by the causeway roadbed. Popular jet ski staging area.', fish:'Multiple species', tip:'Perfect spot to anchor the jet ski and wade the surrounding flat.' },
-  { type:'launch', lat:30.6695, lng:-87.9900, name:'Spanish Fort Side Water Launch', desc:'Slide in from the eastern shoreline apron. Shallow gravel bottom — easy kayak entry. No ramp, paddle-out only.', fish:'N/A', tip:'Launch here and head west along the south seawall for trout.' },
-  { type:'ramp', lat:30.6754, lng:-87.9386, name:'Meaher State Park Boat Ramp', desc:'Paved 2-lane ramp into Mobile Bay. Protected cove launch. Great staging point for Causeway runs by jet ski or kayak.', fish:'N/A', tip:'From here, run southwest ~1 mile to hit the Causeway grass flats.' },
-  { type:'fishing', lat:30.6620, lng:-87.9450, name:"D'Olive Bay Mouth", desc:"Where D'Olive Creek dumps into Mobile Bay. Stained water edge is a trout magnet on falling tides.", fish:'Speckled trout, redfish, flounder', tip:'Fish the color change line with a paddle tail swimbait on a 1/4 oz jighead.' },
-  { type:'fishing', lat:30.6310, lng:-87.9200, name:'Daphne Flats', desc:'Massive grass flat stretching south of Daphne in 1-3 ft of water. Excellent wade or kayak fishing.', fish:'Speckled trout, redfish', tip:'Look for mullet jumping — redfish and trout stack beneath schools of mullet.' },
-  { type:'pier', lat:30.6052, lng:-87.9041, name:'Daphne Municipal Pier', desc:'Public fishing pier with lights. Night fishing under the lights in summer is exceptional.', fish:'Speckled trout, Spanish mackerel, bluefish', tip:'Live shrimp under a float at night — non-stop action June–August.' },
-  { type:'ramp', lat:30.6045, lng:-87.9038, name:'Daphne Bayfront Park Ramp', desc:'Concrete ramp at Bayfront Park. Easy access to the Daphne flats and Fly Creek area. Free launch.', fish:'N/A', tip:'Head south 0.5 mi for the Daphne flats or north for the Causeway pilings.' },
-  { type:'launch', lat:30.6220, lng:-87.9150, name:'Fly Creek Mouth Kayak Entry', desc:'Beach your kayak on the sandy bar at the mouth of Fly Creek on the south bank. Easy in/out at all tides.', fish:'N/A', tip:'The creek mouth grass holds redfish at high tide — explore up the creek by kayak.' },
-  { type:'anchor', lat:30.6110, lng:-87.9090, name:'Daphne South Flat Anchor', desc:'Anchor in 3-4 ft on the expansive south Daphne flat. Sand/grass bottom. Great for jet ski staging while you wade.', fish:'Redfish, trout', tip:'Walk the flat in knee-deep water — cast to nervous water and tailing fish.' },
-  { type:'fishing', lat:30.5280, lng:-87.9060, name:'Battles Wharf Reef Structure', desc:'Submerged rock rubble and old pier remnants in 6-10 ft. Some of the best structure fishing in the bay.', fish:'Sheepshead, flounder, drum, redfish', tip:'Bring a cast net — catch your own live shrimp in the shallows nearby.' },
-  { type:'fishing', lat:30.4790, lng:-87.9071, name:'Point Clear Flats', desc:'Famous grass flat south of Point Clear extending nearly 2 miles. Gin-clear water at low tide.', fish:'Redfish, speckled trout, flounder', tip:'Sight-cast to redfish tailing in 12-18 inches at dead low water.' },
-  { type:'ramp', lat:30.4760, lng:-87.9050, name:'Point Clear County Ramp', desc:'Public concrete ramp. Access to the south bay flats, Weeks Bay, and Bon Secour area.', fish:'N/A', tip:'Jet ski riders: this is the best ramp for Gulf-side adventures via Bon Secour.' },
-  { type:'anchor', lat:30.4800, lng:-87.9020, name:'Point Clear Kayak Anchor Zone', desc:'Anchor in 2-3 ft on the east edge of the flat. Excellent kayak fishing position for sight casting.', fish:'Redfish, trout', tip:'Keep your profile low in the kayak — these fish spook easily in clear water.' },
-  { type:'fishing', lat:30.4190, lng:-87.8261, name:'Weeks Bay Grass Flats', desc:'Nationally designated estuary. Shallow grass flats 1-3 ft. Outstanding redfish and trout habitat.', fish:'Redfish, speckled trout, flounder, mullet', tip:'Use weedless lures — the thick grass will eat your jigheads.' },
-  { type:'launch', lat:30.4220, lng:-87.8200, name:'Weeks Bay Kayak Launch (NERR)', desc:"Paddlers' put-in at the Weeks Bay National Estuarine Research Reserve. Calm protected water.", fish:'N/A', tip:'Paddle east into the marsh channels — small redfish school up in here year-round.' },
-  { type:'fishing', lat:30.4400, lng:-87.8100, name:'Fish River Delta', desc:'Where Fish River meets Weeks Bay. Moving water + baitfish = gamefish stacked up tight.', fish:'Redfish, trout, flounder, bass (upper river)', tip:'Work the current seam on the falling tide with a swimbait.' },
-  { type:'anchor', lat:30.4150, lng:-87.8350, name:'Weeks Bay East Flat Anchor', desc:'Sandy/mud bottom in 2-3 ft. Anchor here and wade south into the thick grass. Rarely crowded.', fish:'Redfish, trout', tip:"Early morning — you'll have the whole flat to yourself." },
-  { type:'fishing', lat:30.3280, lng:-87.7450, name:'Bon Secour Bay Oyster Reefs', desc:'Natural oyster reef complex in 2-5 ft. Redfish absolutely stack on these reefs in fall and winter.', fish:'Redfish, sheepshead, drum', tip:'Spoon lures and weedless soft plastics work best around the hard shell.' },
-  { type:'ramp', lat:30.3310, lng:-87.7420, name:'Bon Secour Boat Ramp (Hwy 10)', desc:'County ramp into Bon Secour River/Bay. One of the best access points for south Baldwin kayak fishing.', fish:'N/A', tip:'Jet ski: head out to Oyster Bay Hump for king mackerel in summer.' },
-  { type:'fishing', lat:30.3040, lng:-87.7060, name:'Oyster Bay Hump', desc:'Underwater rise in 8-12 ft that concentrates baitfish and gamefish. GPS mark and come back to this one.', fish:'Speckled trout, redfish, Spanish mackerel, cobia (spring)', tip:'Troll a Rapala through here in spring for cobia following rays.' },
-  { type:'fishing', lat:30.2990, lng:-87.5900, name:'Perdido Pass Jetties', desc:'Rock jetties guarding the pass into the Gulf. Current rips — outstanding for everything from flounder to tarpon.', fish:'Flounder, redfish, snook, tarpon (summer), cobia', tip:'Target the tip of the jetty at first light on a falling tide.' },
-  { type:'ramp', lat:30.2952, lng:-87.5872, name:'Perdido Pass Boat Ramp (Orange Beach)', desc:'Large multi-lane ramp with floating dock. Main staging point for Perdido Pass and nearshore Gulf fishing.', fish:'N/A', tip:"Jet skis: stage here and run the pass — stay inside unless you're Gulf-ready." },
-  { type:'launch', lat:30.2970, lng:-87.5850, name:'Perdido Pass Kayak Surf Launch', desc:'Beach launch on the bay side of the jetties. Easier than the ramp if you are solo with a kayak.', fish:'N/A', tip:'Paddle out to the jetty tip — the rocks are covered in sheepshead.' },
-  { type:'anchor', lat:30.2980, lng:-87.5920, name:'Inside Perdido Pass Anchor', desc:'Anchor in 5-8 ft behind the south jetty rock. Protected from west winds. Excellent kayak staging inside the pass.', fish:'Flounder, redfish, trout', tip:'Anchor and soak a live croaker on the bottom for huge flounder.' },
-  { type:'fishing', lat:30.2740, lng:-87.6850, name:'Little Lagoon East End', desc:'Shallow brackish lagoon behind Gulf Shores beach. Underfished and holds a surprising amount of speckled trout.', fish:'Speckled trout, redfish, flounder', tip:'Best in fall — the fish stack up at the east end cuts.' },
-  { type:'launch', lat:30.2760, lng:-87.6900, name:'Little Lagoon Kayak Put-In', desc:'Small sandy put-in off Lagoon Drive. Low traffic, easy access, calm water for kayaks.', fish:'N/A', tip:'Head east at dawn for the best trout fishing inside the lagoon.' },
-  { type:'fishing', lat:30.2810, lng:-87.6500, name:'Gulf State Park Reef (Nearshore)', desc:'Artificial reef and natural hard bottom in 15-25 ft just offshore Gulf State Park. Run by jet ski from the pier.', fish:'Red snapper, grouper, amberjack, Spanish mackerel', tip:'Must have a snapper license. Drop live bait to the bottom.' },
-  { type:'ramp', lat:30.2794, lng:-87.6370, name:'Gulf State Park Boat Ramp', desc:'Paved ramp into Lake Shelby with channel access to Little Lagoon and Gulf. Fee-based, well-maintained.', fish:'N/A', tip:'Jet ski route: Lake Shelby → channel → Little Lagoon → Gulf via breach.' },
-  { type:'fishing', lat:30.7320, lng:-87.9710, name:'Tensaw River Mouth', desc:'Where the Tensaw River enters the upper bay. Muddy freshwater/saltwater mix that concentrates fish on the edge.', fish:'Redfish, drum, catfish, bass, striped bass (winter)', tip:'Target the color change line where freshwater meets saltwater.' },
-  { type:'launch', lat:30.7350, lng:-87.9680, name:'Tensaw River Kayak Entry', desc:'Soft mud bank entry off Causeway road. Slide a kayak in at high tide easily. Fish the river maze by paddle.', fish:'N/A', tip:'GPS your way in — the delta maze is easy to get lost in. Bring a paper map backup.' },
-  { type:'fishing', lat:30.7080, lng:-87.9820, name:'Upper Bay Grass Flat (North Daphne)', desc:'Wide shallow flat north of Daphne in 1-3 ft. Often overlooked — consistently holds redfish in fall.', fish:'Redfish, drum, flounder', tip:'Wade from the north — approach slow and low, these fish are spooky.' }
+const map = L.map('map',{center:[30.628,-87.960],zoom:11});
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19,opacity:0.35}).addTo(map);
+function makeIcon(color,emoji,size=36){return L.divIcon({className:'',html:`<div style="background:${color};width:${size}px;height:${size}px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid rgba(255,255,255,0.6);box-shadow:0 2px 8px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);font-size:${size*0.45}px;line-height:1">${emoji}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
+const icons={fishing:makeIcon('#ef4444','🐟'),launch:makeIcon('#3b82f6','🚣'),anchor:makeIcon('#22c55e','⚓'),pier:makeIcon('#f59e0b','🪝'),ramp:makeIcon('#a855f7','🛶')};
+const layers={fishing:L.layerGroup().addTo(map),launch:L.layerGroup().addTo(map),anchor:L.layerGroup().addTo(map),pier:L.layerGroup().addTo(map),ramp:L.layerGroup().addTo(map)};
+const typeColors={fishing:'#ef4444',launch:'#3b82f6',anchor:'#22c55e',pier:'#f59e0b',ramp:'#a855f7'};
+const typeLabels={fishing:'Fishing Hotspot',launch:'Kayak / Jet Ski Launch',anchor:'Water Parking / Anchor Spot',pier:'Pier / Structure',ramp:'Boat Ramp (Water Access)'};
+const spots=[
+  {type:'pier',lat:30.6660,lng:-88.0623,name:'West Causeway Seawall',desc:'Open water just south of the US-98 seawall. Anchor in 4-8 ft and cast back toward the wall.',fish:'Speckled trout, redfish, sheepshead, ladyfish',bait:'Live shrimp under a popping cork; DOA Shrimp in pink or glow; fiddler crabs for sheepshead',tip:'Fish the pilings at first light — sheepshead and trout stack right against the concrete.'},
+  {type:'fishing',lat:30.6620,lng:-88.0300,name:'Mid-Bay Causeway Grass Flat',desc:'Broad open grass flat (2-5 ft) on the south side of the causeway. Kayak/jet ski country.',fish:'Speckled trout, flounder, redfish',bait:'Vudu Shrimp on 1/8 oz jighead; live shrimp under cork; gold spoon for redfish',tip:'Drift south-to-north on an incoming tide. Let the current carry you over the flat.'},
+  {type:'pier',lat:30.6650,lng:-88.0050,name:'Twin Bridge Pilings — East Span',desc:'Open water around old causeway bridge pilings in 6-10 ft. Current creates bait-holding eddies.',fish:'Sheepshead, flounder, redfish, snapper',bait:'Fiddler crabs or live shrimp pinned tight to the pilings; sand flea for sheepshead',tip:'Cast uptide and let the bait swing into the piling shadow.'},
+  {type:'anchor',lat:30.6700,lng:-88.0180,name:'Causeway North Anchor Zone',desc:'Open water on the north side in 5-8 ft. Well protected from south wind. Prime jet ski staging flat.',fish:'Redfish, speckled trout, drum',bait:'Live mullet chunks; Carolina-rigged live shrimp; chartreuse/white swimbait',tip:'Drop anchor and wade east toward the seawall edge at low tide.'},
+  {type:'launch',lat:30.6680,lng:-87.9960,name:'Spanish Fort Cove Water Launch',desc:'Calm protected cove water on the east end of the Causeway. Shallow (1-3 ft), sandy bottom.',fish:'N/A',bait:'N/A',tip:'Head west from here along the south seawall — trout stack the whole run.'},
+  {type:'ramp',lat:30.6745,lng:-87.9420,name:'Meaher State Park Boat Ramp',desc:'Paved 2-lane ramp directly into Mobile Bay. Protected cove, easy launch.',fish:'N/A',bait:'N/A',tip:'Run southwest 1.5 miles to reach the Causeway grass flats.'},
+  {type:'fishing',lat:30.6560,lng:-87.9600,name:"D'Olive Bay Open Water",desc:"Open bay water at the mouth of D'Olive Bay in 3-6 ft. Stained outflow creates a color change line.",fish:'Speckled trout, redfish, flounder',bait:'Paddle tail swimbait in chartreuse/white on 1/4 oz head; live shrimp under cork',tip:'Work the dirty-to-clean water line — trout hold right on that edge on a falling tide.'},
+  {type:'fishing',lat:30.6180,lng:-87.9400,name:'Daphne Bay Flat',desc:'Open Mobile Bay grass flat in 1-3 ft of water off Daphne. Wide and wadeable at low tide.',fish:'Speckled trout, redfish',bait:'Live shrimp on a popping cork; gold Johnson spoon; topwater plug at dawn',tip:'Look for nervous water and jumping mullet — redfish tail on this flat at dead low.'},
+  {type:'pier',lat:30.6040,lng:-87.9140,name:'Daphne Municipal Pier (End)',desc:'End of the public lighted pier in open bay water. Excellent night bite under the lights.',fish:'Speckled trout, Spanish mackerel, bluefish',bait:'Live shrimp under a float; Gotcha plug; Mirrolure 52M at night',tip:'Cast into the lit/dark water edge at night — trout cruise that line continuously.'},
+  {type:'ramp',lat:30.6028,lng:-87.9125,name:'Daphne Bayfront Park Ramp',desc:'Free public concrete ramp into Mobile Bay. Open water right off the ramp.',fish:'N/A',bait:'N/A',tip:'Head south 0.5 mi onto the Daphne flat or north to the Causeway pilings.'},
+  {type:'launch',lat:30.6200,lng:-87.9250,name:'Fly Creek Bay Mouth',desc:'Open bay water at the mouth of Fly Creek. Sandy/shell bottom in 2-4 ft.',fish:'Redfish, trout, flounder',bait:'Weedless DOA Shrimp in root beer; live shrimp on light jighead',tip:'High tide — fish the submerged grass edges inside the creek mouth by kayak.'},
+  {type:'anchor',lat:30.5980,lng:-87.9200,name:'South Daphne Bay Anchor',desc:'Open Mobile Bay water south of Daphne in 3-5 ft. Sand and scattered grass.',fish:'Redfish, trout, flounder',bait:'Live shrimp Carolina-rigged; 1/4 oz jighead with Gulp! Shrimp in new penny',tip:'Wade northeast from anchor — the grass edge holds trout on rising tide.'},
+  {type:'fishing',lat:30.5200,lng:-87.9300,name:'Battles Wharf Open Water Reef',desc:'Open bay water over submerged rubble and old pier structure in 6-10 ft.',fish:'Sheepshead, flounder, drum, redfish',bait:'Fiddler crabs or live shrimp on 1/0 hook; cut crab for drum',tip:'Anchor uptide of the structure and let live shrimp drift back into it.'},
+  {type:'fishing',lat:30.4720,lng:-87.9350,name:'Point Clear Open Bay Flat',desc:'Open Mobile Bay grass flat in 1-3 ft west of Point Clear. Gin-clear water, sight-casting paradise.',fish:'Redfish, speckled trout, flounder',bait:'Weedless gold spoon; DOA Shrimp in clear/glitter; live shrimp on weedless hook',tip:'Sight-cast to tailing reds in 12-18 inches at low tide — approach from downwind.'},
+  {type:'ramp',lat:30.4680,lng:-87.9280,name:'Point Clear Water Access',desc:'Shallow water access point into the south bay flat. Jet ski and kayak launch.',fish:'N/A',bait:'N/A',tip:'Head due west into the flat for trout and reds, or south toward Weeks Bay.'},
+  {type:'anchor',lat:30.4750,lng:-87.9300,name:'Point Clear Flat Anchor',desc:'Open water anchor spot on the grass flat in 2-3 ft. Perfect wade-fishing staging point.',fish:'Redfish, trout',bait:'Topwater (Heddon Spook Jr.) at dawn; live shrimp under cork; weedless paddle tail',tip:'Keep low profile in the kayak — these fish in clear water will spook at 40 yards.'},
+  {type:'fishing',lat:30.4080,lng:-87.8480,name:'Weeks Bay Open Flat',desc:'Open water grass flat inside Weeks Bay in 1-3 ft. Nationally designated estuary.',fish:'Redfish, speckled trout, flounder',bait:'Weedless Gulp! Shrimp in watermelon; live shrimp on popping cork; weedless spoon',tip:'Use weedless rigs only — the grass is thick and will eat exposed hooks.'},
+  {type:'launch',lat:30.4160,lng:-87.8380,name:'Weeks Bay Paddle Launch',desc:'Open bay water launch point inside Weeks Bay. Calm, protected, 1-2 ft depth.',fish:'N/A',bait:'N/A',tip:'Paddle east into the marsh channels — redfish are in there year-round.'},
+  {type:'fishing',lat:30.4320,lng:-87.8280,name:'Fish River Delta Open Water',desc:'Open water where Fish River current meets Weeks Bay. Baitfish concentrate in the current seam.',fish:'Redfish, trout, flounder, bass',bait:'Live croaker or shrimp on 1/4 oz jighead; swimbait in white/silver; topwater at dawn',tip:'Position your kayak on the downtide side and cast into the moving current.'},
+  {type:'anchor',lat:30.4020,lng:-87.8300,name:'Weeks Bay South Anchor',desc:'Open water in 2-3 ft on the south end of Weeks Bay. Sandy/mud bottom with scattered grass.',fish:'Redfish, trout',bait:'Live shrimp under a cork; Mirrolure Lil John in rootbeer/chartreuse tail',tip:'Early morning before boat traffic — the whole bay is yours and fish are most active.'},
+  {type:'fishing',lat:30.3150,lng:-87.7700,name:'Bon Secour Bay Oyster Reefs',desc:'Open water over natural oyster reefs in 2-5 ft inside Bon Secour Bay.',fish:'Redfish, sheepshead, black drum',bait:'Live shrimp on 1/0 kahle hook; fiddler crabs for sheepshead; weedless spoon for reds',tip:'Redfish pile onto these reefs October–February. Spoon over the shell for explosive strikes.'},
+  {type:'ramp',lat:30.3260,lng:-87.7560,name:'Bon Secour River Launch',desc:'Open water at the mouth of Bon Secour River. Direct access to Bon Secour Bay.',fish:'N/A',bait:'N/A',tip:'Head southeast into the bay for oyster reefs; west toward the river for bass and drum.'},
+  {type:'fishing',lat:30.2980,lng:-87.7200,name:'Oyster Bay Open Water Hump',desc:'Open water over a submerged rise in 8-12 ft inside Oyster Bay.',fish:'Speckled trout, redfish, Spanish mackerel, cobia (spring)',bait:'Live finger mullet; Rapala X-Rap in silver/black; live shrimp on jighead',tip:'Troll a Rapala around the hump in spring — cobia follow stingrays right over this spot.'},
+  {type:'fishing',lat:30.2930,lng:-87.5580,name:'Perdido Pass Jetty Tip',desc:'Open water at the end of the rock jetties. Strong current, gin-clear water.',fish:'Flounder, redfish, snook, tarpon (summer), cobia, sheepshead',bait:'Live pinfish or croaker on a jighead; white bucktail jig; live shrimp on 3/0 circle hook',tip:'Cast uptide and work the bait back through the rip — flounder and reds stack in the eddy.'},
+  {type:'ramp',lat:30.2920,lng:-87.5700,name:'Perdido Pass Ramp (Bay Side)',desc:'Open bay water at the ramp. Direct access to Perdido Pass and back bays.',fish:'N/A',bait:'N/A',tip:'Stay inside the pass on a jet ski unless conditions are flat calm offshore.'},
+  {type:'launch',lat:30.2945,lng:-87.5650,name:'Perdido Pass Kayak Water Entry',desc:'Open bay water entry on the inside of the south jetty. Calm and protected.',fish:'N/A',bait:'N/A',tip:'Paddle to the jetty rocks — sheepshead cover every square foot of that rock.'},
+  {type:'anchor',lat:30.2955,lng:-87.5760,name:'Inside Pass Anchor Hole',desc:'Open water behind the south jetty in 5-8 ft. Protected pocket with strong tidal current.',fish:'Flounder, redfish, trout',bait:'Live croaker on a Carolina rig on bottom; Gulp! Alive Shrimp in 3" new penny',tip:'Soak a live croaker on the bottom — this spot grows trophy flounder.'},
+  {type:'fishing',lat:30.2680,lng:-87.6720,name:'Little Lagoon East Basin',desc:'Open lagoon water in the east end of Little Lagoon. Brackish, shallow, very lightly fished.',fish:'Speckled trout, redfish, flounder',bait:'Mirrolure 52M in bone/red; live shrimp under a tiny cork; weedless paddle tail',tip:'Best October–December when trout school up to feed before cold fronts.'},
+  {type:'launch',lat:30.2690,lng:-87.6820,name:'Little Lagoon Paddle Entry',desc:'Open lagoon water — calm protected launch from the north bank.',fish:'N/A',bait:'N/A',tip:'East at first light for trout; west toward the Gulf breach for reds and flounder.'},
+  {type:'fishing',lat:30.2520,lng:-87.6480,name:'Gulf State Park Nearshore Reef',desc:'Open Gulf water over hard bottom/artificial reef in 15-25 ft.',fish:'Red snapper, grouper, amberjack, Spanish mackerel',bait:'Live cigar minnow on a knocker rig; 3 oz bucktail jig; Gotcha plug for mackerel',tip:'Snapper license required. Drop live or cut bait to the bottom — fish the tide change.'},
+  {type:'ramp',lat:30.2710,lng:-87.6400,name:'Gulf State Park Lake Shelby Ramp',desc:'Open lake water — paved ramp into Lake Shelby with channel access to Little Lagoon.',fish:'N/A',bait:'N/A',tip:'Jet ski: Lake Shelby → cut channel → Little Lagoon → Gulf breach.'},
+  {type:'fishing',lat:30.7220,lng:-87.9870,name:'Tensaw River Mouth Open Bay',desc:'Open upper bay water where Tensaw River current fans out into Mobile Bay in 4-8 ft.',fish:'Redfish, drum, striped bass (winter), catfish, bass',bait:'Live shrimp on a Carolina rig; cut mullet on bottom for drum; swimbaits in white/chartreuse',tip:'Target the color change where dark river water meets green bay water.'},
+  {type:'launch',lat:30.7260,lng:-87.9820,name:'Tensaw River Open Water Entry',desc:'Open river channel water just inside the Tensaw mouth. Calm, protected.',fish:'N/A',bait:'N/A',tip:'GPS waypoints before entering the delta — the channels all look identical.'},
+  {type:'fishing',lat:30.6980,lng:-88.0000,name:'Upper Bay North Flat',desc:'Open Mobile Bay shallow flat north of Daphne in 1-3 ft. Rarely pressured, consistent redfish.',fish:'Redfish, drum, flounder',bait:'Gold spoon weedless; live shrimp on popping cork; DOA Shrimp in natural',tip:'Approach from the north into the wind — cast ahead of the boat wake to unpressured fish.'}
 ];
-
-spots.forEach(s => {
-  const m = L.marker([s.lat, s.lng], { icon: icons[s.type] });
-  const fishRow = s.fish && s.fish !== 'N/A' ? `<div class="popup-fish">🐟 ${s.fish}</div>` : '';
-  const tipRow = s.tip ? `<div class="popup-tip">💡 ${s.tip}</div>` : '';
-  m.bindPopup(`<div class="popup-title">${s.name}</div><div class="popup-type" style="color:${typeColors[s.type]}">${typeLabels[s.type]}</div><div class="popup-desc">${s.desc}</div>${fishRow}${tipRow}<div style="font-size:0.7rem;color:#475569;margin-top:8px">📍 ${s.lat.toFixed(4)}°N, ${Math.abs(s.lng).toFixed(4)}°W</div>`, { maxWidth:300 });
+spots.forEach(s=>{
+  const m=L.marker([s.lat,s.lng],{icon:icons[s.type]});
+  const fishRow=s.fish&&s.fish!=='N/A'?`<div class="popup-fish">🐟 <strong>Species:</strong> ${s.fish}</div>`:"\';
+  const baitRow=s.bait&&s.bait!=='N/A'?`<div class="popup-bait">🪱 <strong>Best Bait:</strong> ${s.bait}</div>`:"";
+  const tipRow=s.tip?`<div class="popup-tip">💡 ${s.tip}</div>`:"";
+  m.bindPopup(`<div class="popup-title">${s.name}</div><div class="popup-type" style="color:${typeColors[s.type]}">${typeLabels[s.type]}</div><div class="popup-desc">${s.desc}</div>${fishRow}${baitRow}${tipRow}<div style="font-size:0.7rem;color:#475569;margin-top:8px">📍 ${s.lat.toFixed(4)}°N, ${Math.abs(s.lng).toFixed(4)}°W</div>`,{maxWidth:320});
   m.addTo(layers[s.type]);
 });
-
-Object.entries({ 'tog-fishing':'fishing', 'tog-launch':'launch', 'tog-anchor':'anchor', 'tog-pier':'pier', 'tog-ramp':'ramp' }).forEach(([id, key]) => {
-  document.getElementById(id).addEventListener('change', function() {
-    if (this.checked) layers[key].addTo(map); else map.removeLayer(layers[key]);
-  });
+Object.entries({'tog-fishing':'fishing','tog-launch':'launch','tog-anchor':'anchor','tog-pier':'pier','tog-ramp':'ramp'}).forEach(([id,key])=>{
+  document.getElementById(id).addEventListener('change',function(){if(this.checked)layers[key].addTo(map);else map.removeLayer(layers[key]);});
 });
-
-L.polyline([[30.6745,-88.0700],[30.6742,-88.0400],[30.6738,-88.0200],[30.6735,-88.0000],[30.6730,-87.9800],[30.6720,-87.9600],[30.6710,-87.9400],[30.6695,-87.9250]], { color:'#fbbf24', weight:4, opacity:0.7, dashArray:'8 4' }).addTo(map).bindTooltip('US-98 Mobile Bay Causeway');
-
-[{lat:30.6740,lng:-88.0200,r:1800,color:'#fbbf24',label:'Causeway Zone'},{lat:30.4190,lng:-87.8261,r:1500,color:'#22c55e',label:'Weeks Bay'},{lat:30.2990,lng:-87.5900,r:1200,color:'#3b82f6',label:'Perdido Pass'},{lat:30.3280,lng:-87.7450,r:1400,color:'#ef4444',label:'Bon Secour Bay'}].forEach(z => {
-  L.circle([z.lat,z.lng], { radius:z.r, color:z.color, fillColor:z.color, fillOpacity:0.06, weight:1.5, opacity:0.4 }).addTo(map).bindTooltip(z.label);
+L.polyline([[30.6700,-88.0700],[30.6680,-88.0400],[30.6660,-88.0200],[30.6650,-88.0000],[30.6650,-87.9800],[30.6660,-87.9600],[30.6670,-87.9400],[30.6680,-87.9250]],{color:'#fbbf24',weight:4,opacity:0.7,dashArray:'8 4'}).addTo(map).bindTooltip('US-98 Mobile Bay Causeway');
+[{lat:30.6650,lng:-88.0200,r:1800,color:'#fbbf24',label:'Causeway Zone'},{lat:30.4080,lng:-87.8480,r:1500,color:'#22c55e',label:'Weeks Bay'},{lat:30.2930,lng:-87.5600,r:1200,color:'#3b82f6',label:'Perdido Pass'},{lat:30.3150,lng:-87.7700,r:1400,color:'#ef4444',label:'Bon Secour Bay'}].forEach(z=>{
+  L.circle([z.lat,z.lng],{radius:z.r,color:z.color,fillColor:z.color,fillOpacity:0.06,weight:1.5,opacity:0.4}).addTo(map).bindTooltip(z.label);
 });
 </script>
 </body>
